@@ -24,6 +24,10 @@ One codebase builds three websites:
 
 Sky and surface photos in `country/assets/scene` come from Poly Haven (CC0).
 
+## Still pictures
+
+`country/assets/poster` holds a still of the first 3D frame per site (wide: 1000 px high, tall: for screens up to 800 px wide). Make them again when the van, the road or the first camera position changes, or the picture will jump when the 3D scene starts.
+
 ## Test version
 
 `npm run build:test`, then `firebase deploy --only hosting --config firebase.test.json --project <project id>`. It publishes to the `testUrl` addresses in `sites.config.js`, which search engines are told not to list.

@@ -26,7 +26,13 @@ const GAP = 46, END = GAP * 3;
 
 // ---------- photos ----------
 const texLoader = new THREE.TextureLoader();
-const load = (url, color, rx = 1, ry = 1) => texLoader.loadAsync(url).then((t) => {
+// Decodes the photo away from the main thread, so the page keeps responding.
+const picture = async (url) => {
+  const blob = await (await fetch(url)).blob();
+  const t = new THREE.Texture(await createImageBitmap(blob, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
+  t.flipY = false; t.needsUpdate = true; return t;
+};
+const load = (url, color, rx = 1, ry = 1) => picture(url).catch(() => texLoader.loadAsync(url)).then((t) => {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = aniso;
   if (color) t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -34,7 +40,7 @@ const load = (url, color, rx = 1, ry = 1) => texLoader.loadAsync(url).then((t) =
 const tex = (n, k) => file(`${n}_${k}.jpg`);
 const [hdr, sky, grassMap, grassNor, roadMap, roadNor, gravelMap, gravelNor, ironNor, concMap] = await Promise.all([
   new HDRLoader().loadAsync(file('light.hdr')).catch(() => null),
-  load(file(small || navigator.connection?.saveData || renderer.capabilities.maxTextureSize < 8192 ? 'sky-4k.jpg' : 'sky-8k.jpg'), true),
+  load(file('sky-4k.jpg'), true),
   load(tex('leafy_grass', 'diff'), true), load(tex('leafy_grass', 'nor_gl'), false),
   load(tex('clean_asphalt', 'diff'), true), load(tex('clean_asphalt', 'nor_gl'), false),
   load(tex('gravel_floor', 'diff'), true), load(tex('gravel_floor', 'nor_gl'), false),
@@ -42,7 +48,8 @@ const [hdr, sky, grassMap, grassNor, roadMap, roadNor, gravelMap, gravelNor, iro
 ]);
 if (hdr) { hdr.mapping = THREE.EquirectangularReflectionMapping; scene.environment = hdr; scene.environmentIntensity = 0.75; }
 else scene.add(new THREE.HemisphereLight(0xdfeeff, 0x66753f, 2));
-if (sky) { sky.mapping = THREE.EquirectangularReflectionMapping; sky.wrapS = THREE.RepeatWrapping; scene.background = sky; }
+const showSky = (t) => { t.mapping = THREE.EquirectangularReflectionMapping; scene.background = t; };
+if (sky) showSky(sky);
 else scene.background = new THREE.Color(0xa9d5ee);
 const TURN = -0.3; // turns the panorama so trees and clouds sit behind the road
 scene.backgroundRotation.y = scene.environmentRotation.y = TURN;
@@ -606,7 +613,14 @@ function size() { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setS
 size(); addEventListener('resize', size);
 const mouse = { x: 0, y: 0 }; addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
 let vx = 0, mx = 0, my = 0, slow = 0.016, frames = 0, ratio = renderer.getPixelRatio(); const timer = new THREE.Timer(); timer.connect(document);
+// Prepare the materials and photos before the first frame. The still picture in the page shows until then.
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+light(13); setXray(0);
+await Promise.race([renderer.compileAsync(scene, camera).catch(() => {}), pause(6000)]);
+for (const t of [sky, grassMap, grassNor, roadMap, roadNor, gravelMap, gravelNor, ironNor, concMap]) if (t) { renderer.initTexture(t); await pause(0); }
+let started = false;
 renderer.setAnimationLoop(() => {
+  if (!started) { started = true; requestAnimationFrame(() => canvas.classList.add('ready')); }
   timer.update(); if (scrollY > innerHeight * 6.3) { smallShots(); return; }
   light(13); setXray(0); van.visible = true;
   const dt = Math.min(0.25, timer.getDelta()), still = reduced, goal = dwell(trip.p) * GAP, last = vx;
@@ -622,4 +636,9 @@ renderer.setAnimationLoop(() => {
   // slow device: lower the resolution, then thin out the grass
   if (dt < 0.2) slow += (dt - slow) * 0.03; if (++frames > 90 && slow > 0.03 && ratio > 0.85) { frames = 0; ratio *= 0.8; renderer.setPixelRatio(ratio); grass.count = Math.floor(grass.count * 0.7); size(); }
 });
-canvas.classList.add('ready');
+// Large screens get the sharper sky once the page has settled.
+if (sky && !small && !navigator.connection?.saveData && renderer.capabilities.maxTextureSize >= 8192) {
+  await pause(2500);
+  const sharp = await load(file('sky-8k.jpg'), true);
+  if (sharp) { renderer.initTexture(sharp); showSky(sharp); sky.dispose(); }
+}
