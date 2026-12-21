@@ -1,0 +1,24 @@
+# Fingalogy websites
+
+One codebase builds three websites:
+
+| Website | Page | Output |
+|---|---|---|
+| fingalogy.com | `international/` (country choice) | `dist/com` |
+| fingalogy.ie | `country/` | `dist/ie` |
+| fingalogy.co.uk | `country/` | `dist/uk` |
+
+## Commands
+
+- `npm ci` installs the libraries.
+- `npm run preview` builds the sites and serves them on ports 4174 (com), 4175 (ie) and 4176 (uk).
+- `npm run dev:ie`, `dev:uk` and `dev:com` start one site with live reload.
+- `npm run build` writes the files for the web servers to `dist/`.
+
+## Before launch
+
+- Fill in the phone, email and `reportEndpoint` values in `sites.config.js`.
+- Set `live` to `true` in `sites.config.js`. Until then, search engines are told not to list the sites.
+- This repository is public. Do not add passwords, keys or company documents.
+
+Sky and surface photos in `country/assets/scene` come from Poly Haven (CC0).

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-site="{{id}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{company}}: energy storage, electric vehicle and electronics repair</title>
+<meta name="description" content="{{company}} repairs and maintains battery storage, electric vehicles, electronics and green energy sites. CATL authorised after-sales provider.">
+{{seo}}
+<link rel="icon" href="../shared/brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img src="../shared/brand/wordmark-dark.svg" alt="Fingalogy"><span class="local"><img class="shamrock" src="../shared/brand/shamrock.svg" alt="">{{place}}</span></a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#symptoms">Symptoms</a>
+    <a href="#visit">How it works</a>
+  </nav>
+  <a class="country" href="{{comUrl}}">Change country</a>
+  <a class="btn" href="#contact">Report a fault</a>
+</header>
+<main id="top">
+<section class="trip"><div class="pin">
+  <canvas aria-hidden="true"></canvas>
+  <div class="panels">
+    <div><h1>Your equipment stops. We set off.</h1>
+      <p>Repair and maintenance for energy storage, electric vehicles, electronics and green energy sites. CATL authorised after-sales provider.</p>
+      <a class="btn" href="#contact">Report a fault</a></div>
+    <div><h2>Solar and wind</h2><p>Inspection and upkeep for green energy sites, so they keep generating.</p><a class="more" href="#green-energy">See green energy</a></div>
+    <div><h2>Battery storage</h2><p>Battery modules, management systems and cooling: fault finding, repair and scheduled maintenance.</p><a class="more" href="#storage-repair">See storage repair</a></div>
+    <div><h2>Electronics workshop</h2><p>Control boards, power supplies and communication units are tested and repaired at the bench.</p><a class="more" href="#electronics-repair">See electronics repair</a></div>
+    <div><h2>Electric vehicles</h2><p>Battery, charging and high-voltage repairs for private cars and commercial vehicles.</p><a class="more" href="#ev-repair">See electric vehicle repair</a></div>
+  </div>
+</div></section>
+
+<section id="services">
+  <div class="wrap intro"><h2>What we take care of</h2>
+  <p>Five services cover energy storage, electronics, green energy sites and electric vehicles. Each one starts with a diagnosis and ends with a written record of what we found and did.</p></div>
+
+  <article class="svc wrap" id="storage-repair">
+    <figure class="demo"><div class="cells" role="img" aria-label="Battery module with one weak cell"></div>
+      <figcaption><span class="read" aria-live="polite">Voltage spread: 148 mV</span><button class="btn" data-cells>Find the weak cell</button></figcaption></figure>
+    <div class="copy"><h3>Storage repair</h3>
+      <p>One weak cell can limit a whole battery string. We trace the fault down to the module, the sensor or the connection that causes it, so you replace only what has failed.</p>
+      <div class="two"><div><h4>Signs you may notice</h4><ul><li>Less usable capacity than before</li><li>Cell imbalance or temperature alarms</li><li>The system stops charging or discharging</li><li>The battery drops off the monitoring platform</li></ul></div>
+      <div><h4>What we do</h4><ul><li>Read the alarm history and cell data</li><li>Measure cell voltage, resistance and insulation</li><li>Repair or replace modules, sensors and contactors</li><li>Balance the string and test it under load</li></ul></div></div>
+      <p class="get"><strong>You receive</strong> a fault report with readings from before and after the repair.</p></div>
+  </article>
+
+  <article class="svc wrap flip" id="storage-maintenance">
+    <figure class="demo"><div class="thermal"><canvas width="960" height="600" role="img" aria-label="Busbar connections, normal view and thermal view"></canvas><i></i></div>
+      <figcaption><label class="range"><span>Slide to see the thermal view</span><input type="range" min="0" max="100" value="38" data-thermal></label></figcaption></figure>
+    <div class="copy"><h3>Storage maintenance</h3>
+      <p>A loose connection looks the same as a sound one until it heats up. Planned visits find these problems while they are still small and cheap to fix.</p>
+      <div class="two"><div><h4>What we inspect</h4><ul><li>Cable and busbar connections, with a thermal camera</li><li>Fans, filters, coolant level and pipework</li><li>Door seals, corrosion and water ingress</li><li>Fire detection and emergency stop circuits</li></ul></div>
+      <div><h4>What we carry out</h4><ul><li>Tighten connections to the specified torque</li><li>Clean or replace filters</li><li>Check sensor readings and battery management settings</li><li>Compare capacity and balance with the last visit</li></ul></div></div>
+      <p class="get"><strong>You receive</strong> a condition report that lists what is sound, what to watch and what to repair.</p></div>
+  </article>
+
+  <article class="svc wrap" id="electronics-repair">
+    <figure class="demo"><canvas class="scope" width="960" height="600" role="img" aria-label="Oscilloscope trace of a power supply before and after repair"></canvas>
+      <figcaption><span class="read" aria-live="polite">Before repair: heavy ripple</span><button class="btn" data-scope>Show after repair</button></figcaption></figure>
+    <div class="copy"><h3>Electronics repair</h3>
+      <p>Many boards can be repaired instead of replaced, which helps when a part is no longer made or takes a long time to arrive. We test each board at the bench before and after the work.</p>
+      <div class="two"><div><h4>What you can send us</h4><ul><li>Battery management and control boards</li><li>Power supplies and converters</li><li>Communication and gateway units</li><li>Displays and operator panels</li></ul></div>
+      <div><h4>What we do</h4><ul><li>Inspect the board under magnification</li><li>Trace signals and power rails with an oscilloscope</li><li>Replace failed components and damaged tracks</li><li>Run the board under load before it leaves the bench</li></ul></div></div>
+      <p class="get"><strong>You receive</strong> the repaired unit, a list of parts replaced and the test result.</p></div>
+  </article>
+
+  <article class="svc wrap flip" id="green-energy">
+    <figure class="demo day"><div class="stage"><canvas width="960" height="600" role="img" aria-label="Solar panels and battery storage through a day"></canvas><div class="soc"><span></span><i><b></b></i></div></div>
+      <figcaption><label class="range"><span class="read" aria-live="polite"></span><input type="range" min="0" max="24" step="0.25" value="12.5" data-day aria-label="Time of day"></label></figcaption></figure>
+    <div class="copy"><h3>Green energy</h3>
+      <p>Solar, wind and storage only pay back when they work together. We look after the whole site, including the points where one system hands over to another.</p>
+      <div class="two"><div><h4>What we check</h4><ul><li>Solar strings, connectors and mounting</li><li>Inverters, isolators and cooling fans</li><li>Electrical cabinets at wind sites</li><li>Charge and discharge schedules</li></ul></div>
+      <div><h4>What we look for</h4><ul><li>Strings that produce less than their neighbours</li><li>Hot connectors and damaged cables</li><li>Inverter errors that keep coming back</li><li>Batteries that never fill or never empty</li></ul></div></div>
+      <p class="get"><strong>You receive</strong> one report for the whole site instead of one for each system.</p></div>
+  </article>
+  <article class="svc wrap" id="ev-repair">
+    <figure class="demo evs"><canvas width="960" height="560" role="img" aria-label="Electric car and electric truck with the battery inside"></canvas>
+      <div class="tabs" role="group" aria-label="Vehicle type"><button aria-pressed="true">Private cars</button><button aria-pressed="false">Commercial vehicles</button></div>
+      <figcaption><span class="read" aria-live="polite"></span><button class="btn" data-xray>See the battery</button></figcaption></figure>
+    <div class="copy"><h3>Electric vehicle repair</h3>
+      <p>We repair the battery, charging and high-voltage systems of electric cars, vans and trucks. Before any work starts, we isolate the high-voltage system and confirm that it is safe.</p>
+      <div class="two"><div><h4>Private cars</h4><ul><li>Shorter range or uneven battery cells</li><li>Charging that fails or stops early</li><li>Battery, charger and converter faults</li><li>Warning lights and battery cooling faults</li></ul></div>
+      <div><h4>Commercial vehicles</h4><ul><li>Electric vans, trucks and fleet vehicles</li><li>Battery condition checks across a fleet</li><li>Charging, cooling and drive electronics</li><li>Planned maintenance around your routes</li></ul></div></div>
+      <p class="get"><strong>You receive</strong> a battery condition report, the fault codes we found and a list of the work done.</p></div>
+  </article>
+  <p class="wrap note">The animations above are illustrations. They do not show data from a customer site.</p>
+</section>
+
+<section class="yellow" id="symptoms"><div class="wrap">
+  <h2>What is your equipment doing?</h2>
+  <div class="finder"><div class="list" role="group" aria-label="Symptoms"></div><div class="answer" aria-live="polite"></div></div>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+  <div><h2>From your report to a running system</h2>
+    <ol class="route">
+      <li><h3>Tell us what happened</h3><p>Send the site address, the equipment label and a photo of the alarm. That lets us bring the right parts.</p></li>
+      <li><h3>We go through it with you</h3><p>We ask about the alarm history and tell you whether to keep the system off until we arrive.</p></li>
+      <li><h3>Isolate and measure</h3><p>On site we make the equipment safe first. Then we measure and find the cause.</p></li>
+      <li><h3>Agree the repair</h3><p>You see the finding, the options and the price before we start the work.</p></li>
+      <li><h3>Repair and test</h3><p>We complete the work, run the system under load and check that the alarm does not return.</p></li>
+      <li><h3>Hand over</h3><p>You get the report and our advice on what to watch next.</p></li>
+    </ol></div>
+  <aside class="sheet" aria-label="Sample service report"><header><img src="../shared/brand/wordmark-dark.svg" alt="Fingalogy"><span>Service report<br>Sample layout</span></header>
+    <dl><div><dt>Equipment and site</dt><dd>Cabinet label, location, access</dd></div><div><dt>Fault reported</dt><dd>Alarm code, time, photo</dd></div><div><dt>Measurements before</dt><dd>Voltage, temperature, insulation</dd></div><div><dt>Cause and agreed work</dt><dd>Finding, options, approval</dd></div><div><dt>Measurements after</dt><dd>Load test, alarm check</dd></div><div><dt>Advice</dt><dd>What to watch, next visit</dd></div></dl></aside>
+</div></section>
+
+<section id="faq"><div class="wrap faq"><h2>Before you call</h2><div>
+  <details open><summary>Can the system keep running until you arrive?</summary><p>It depends on the alarm. If you notice heat, smoke, a chemical smell or swelling, move away and call the emergency services on 999 or 112. For other faults, leave the system as it is, do not reset it again and again, and tell us what the display shows.</p></details>
+  <details><summary>What should I have ready?</summary><p>The label on the equipment, the alarm text or code, the time it started and a few photos. If you have access to the monitoring platform, a screenshot of the last day helps too.</p></details>
+  <details><summary>Will you repair the module or replace it?</summary><p>We measure first. If a repair is safe and lasting, we offer it. If the module has to be replaced, we show you the readings that led to that advice.</p></details>
+  <details><summary>How often does battery storage need a check?</summary><p>Follow the interval in the manufacturer's manual. Dusty, damp or heavily used sites often need extra checks of filters, cooling and connections.</p></details>
+</div></div></section>
+
+<section class="dark" id="contact"><div class="wrap contact">
+  <div><h2>Where should we go?</h2>
+  <div class="offices"><address><strong>{{company}}</strong><br>{{street}}<br>{{town}}<br>{{postcode}}</address><p>{{phone}}<br>{{email}}</p></div></div>
+  <form data-endpoint="{{endpoint}}">
+    <label><span>Name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Phone or email</span><input name="contact" required></label>
+    <label class="full"><span>Site address</span><input name="site"></label>
+    <label class="full"><span>What happened</span><textarea name="fault" rows="4" required></textarea></label>
+    <button class="btn">Submit report</button>
+    <p class="full" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><address><strong>Fingalogy Ireland</strong><br>54/56 Main Street, Swords, Co. Dublin, K67 C7W4</address><address><strong>Fingalogy UK</strong><br>Unit 7, Centrepoint, 65 Montrose Avenue, Glasgow, Scotland, G52 4LZ</address><p>Fingalogy. <a href="{{comUrl}}">Change country</a></p></footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
