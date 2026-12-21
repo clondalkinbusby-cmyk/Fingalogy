@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-site="{{id}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy notice: {{company}}</title>
+<meta name="description" content="How {{company}} uses the personal details you give us when you report a fault or contact us.">
+{{seo}}
+<link rel="icon" href="../shared/brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="../shared/brand/wordmark-dark.svg" alt="Fingalogy"><span class="local"><img class="shamrock" src="../shared/brand/shamrock.svg" alt="">{{place}}</span></a>
+  <a class="btn" href="/#contact">Report a fault</a>
+</header>
+<main class="wrap doc">
+  {{draftNote}}
+  <h1>Privacy notice</h1>
+  <p class="lead">This notice explains what {{company}} does with your personal details when you use this website, report a fault or contact us.</p>
+
+  <h2>Who we are</h2>
+  <p>{{company}} decides how your details are used. In data protection law, that makes us the controller.</p>
+  <address>{{company}}<br>{{street}}<br>{{town}}<br>{{postcode}}<br>{{phone}}<br>{{email}}</address>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>When you report a fault or contact us:</strong> your name, your phone number or email address, the site address, what happened, and any photos or files you send.</li>
+    <li><strong>When we do work for you:</strong> the names and contact details of people at the site, quotes, service reports, invoices and messages about the work.</li>
+    <li><strong>When you visit this website:</strong> the company that hosts the website may record your IP address, the time and the pages requested, to keep the website secure.</li>
+  </ul>
+  <p>We only need enough to reply to you and find the fault. Please do not send health details or other sensitive information. If you do not give us a way to contact you, we cannot answer your report.</p>
+
+  <h2>The report form</h2>
+  <p>The form does not send anything by itself. It opens a message in your own email app. We receive your details only when you send that message.</p>
+
+  <h2>Why we use your details</h2>
+  <table>
+    <thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead>
+    <tbody>
+      <tr><td>To answer your report, prepare a quote and carry out the work</td><td>A contract with you, or steps you ask for before a contract</td></tr>
+      <tr><td>To deal with you when you contact us for your employer or another organisation</td><td>Our legitimate interest in serving the organisation you work with</td></tr>
+      <tr><td>To keep service records, follow up on safety matters and handle claims</td><td>Our legitimate interest in safe work and in defending legal claims</td></tr>
+      <tr><td>To keep accounts and tax records</td><td>Our legal obligations</td></tr>
+      <tr><td>To keep the website secure</td><td>Our legitimate interest in a safe website</td></tr>
+    </tbody>
+  </table>
+  <p>We do not sell your details. We do not use them for automated decisions or for profiling.</p>
+
+  <h2>Who sees your details</h2>
+  <ul>
+    <li><strong>The other Fingalogy company.</strong> Fingalogy Ireland and Fingalogy UK share the mailbox {{mailbox}}, so staff of both companies may see your message.</li>
+    <li><strong>Companies that provide services to us,</strong> such as email, website hosting and accounting. They may use your details only for the work they do for us.</li>
+    <li><strong>Public authorities,</strong> when the law requires it.</li>
+  </ul>
+
+  <h2>Transfers to other countries</h2>
+  {{#ie}}<p>Your details may go to Fingalogy UK in the United Kingdom. The European Commission has decided that the United Kingdom protects personal data to an adequate standard. If one of our service providers handles your details in a country without such a decision, we use the safeguards that the GDPR requires, such as the European Commission's standard contractual clauses.</p>{{/ie}}
+  {{#uk}}<p>Your details may go to Fingalogy Ireland in Ireland. UK law treats countries in the European Economic Area as protecting personal data to an adequate standard. If one of our service providers handles your details in a country that UK law does not treat this way, we use the safeguards that the UK GDPR requires, such as the International Data Transfer Agreement.</p>{{/uk}}
+
+  <h2>How long we keep your details</h2>
+  <ul>
+    <li><strong>Reports and questions that do not lead to work:</strong> 12 months after our last contact.</li>
+    <li><strong>Quotes, service reports, invoices and messages about work we did:</strong> 6 years after the end of the financial year in which the work finished.</li>
+  </ul>
+  <p>We keep details longer only if we need them for a legal claim or the law requires it.</p>
+
+  <h2>Cookies</h2>
+  <p>This website does not set cookies and does not use analytics or advertising trackers.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask us to:</p>
+  <ul>
+    <li>give you a copy of your personal details</li>
+    <li>correct details that are wrong or incomplete</li>
+    <li>delete your details</li>
+    <li>limit how we use your details</li>
+    <li>send details you gave us to you or to another company, in a common file format</li>
+  </ul>
+  <p><strong>You can also object when we rely on a legitimate interest.</strong> We then stop, unless we have a strong legal reason to continue.</p>
+  <p>Some of these rights apply only in certain cases. To use them, write to <a href="mailto:{{mailbox}}">{{mailbox}}</a>. It is free, and we reply within one month. If a request is complex, we may need up to two more months, and we will tell you so.</p>
+
+  <h2>Complaints</h2>
+  {{#ie}}<p>Please tell us first, at <a href="mailto:{{mailbox}}">{{mailbox}}</a>, so that we can put it right. You can also complain to the Data Protection Commission at any time:</p>
+  <address>Data Protection Commission<br>6 Pembroke Row<br>Dublin 2<br>D02 X963<br><a href="https://www.dataprotection.ie/">dataprotection.ie</a></address>{{/ie}}
+  {{#uk}}<p>If you are unhappy with how we use your details, write to <a href="mailto:{{mailbox}}">{{mailbox}}</a>. We confirm within 30 days that we have your complaint, look into it without delay and tell you the result.</p>
+  <p>You can also complain to the Information Commissioner's Office (ICO), at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113. The ICO normally expects you to complain to us first.</p>{{/uk}}
+
+  <h2>Changes to this notice</h2>
+  <p>If we change how we use your details, we update this page. Last updated: 21 December 2026.</p>
+</main>
+<footer><p>{{company}}. <a href="/">Home</a></p></footer>
+<script type="module" src="./src/fonts.js"></script>
+</body>
+</html>

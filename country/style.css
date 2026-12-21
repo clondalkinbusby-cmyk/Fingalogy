@@ -95,3 +95,12 @@ footer address{display:inline-block;margin:0 40px 14px 0}
 html[data-site=uk] .shamrock{display:none}
 /* No WebGL: leave out the demos that need the 3D scene. */
 .no3d .day,.no3d .evs{display:none}
+.small{font-size:15px}
+.doc{max-width:900px;padding-top:130px;margin:0 auto}
+.doc h1{font-size:clamp(44px,6vw,84px)}
+.doc h2{font-size:clamp(28px,3vw,38px);margin-top:48px;padding-bottom:8px;border-bottom:3px solid var(--yellow)}
+.doc p,.doc ul,.doc address,.doc table{margin-top:16px}.doc .lead{font-size:20px}
+.doc ul{padding-left:22px}.doc li{margin-top:8px}
+.doc table{width:100%;border-collapse:collapse}.doc th,.doc td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-bottom:1px solid #d9dee1;width:50%}
+.doc .draft{margin:0 0 28px;padding:14px 18px;background:var(--yellow)}
+@media(max-width:800px){.doc{padding-top:96px}}

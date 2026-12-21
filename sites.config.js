@@ -1,6 +1,7 @@
 // Everything that differs between the three websites.
 // A value of null is still to be provided. The page then shows "To be provided".
 export const live = false; // true lets search engines list the sites
+export const privacyApproved = false; // true removes the draft mark from the privacy notice
 
 export const sites = {
   com: { url: 'https://fingalogy.com', port: 4174 },

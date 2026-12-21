@@ -18,6 +18,7 @@ One codebase builds three websites:
 ## Before launch
 
 - Set `reportEndpoint` in `sites.config.js` so that the form sends reports directly. Until then it opens the visitor's email app.
+- Have the privacy notice (`country/privacy.html`) approved, then set `privacyApproved` to `true` in `sites.config.js`.
 - Set `live` to `true` in `sites.config.js`. Until then, search engines are told not to list the sites.
 - This repository is public. Do not add passwords, keys or company documents.
 

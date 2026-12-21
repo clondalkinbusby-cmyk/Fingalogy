@@ -1,7 +1,4 @@
-import '@fontsource/barlow/latin-400.css';
-import '@fontsource/barlow/latin-500.css';
-import '@fontsource/barlow/latin-700.css';
-import '@fontsource/barlow-condensed/latin-700.css';
+import './fonts.js';
 import { gsap, ScrollTrigger, dwell, scrollToTarget, trip } from './core.js';
 import { initServices } from './services.js';
 import { initForm } from './form.js';
