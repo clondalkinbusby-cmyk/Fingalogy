@@ -1,0 +1,14 @@
+# Google Cloud Build runs this for every push to main.
+# It checks that the three websites build. It does not publish them.
+steps:
+  - id: install
+    name: node:26
+    entrypoint: npm
+    args: [ci]
+  - id: build
+    name: node:26
+    entrypoint: npm
+    args: [run, build]
+timeout: 600s
+options:
+  logging: CLOUD_LOGGING_ONLY
