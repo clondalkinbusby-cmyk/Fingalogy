@@ -114,7 +114,7 @@ export function initServices() {
     const list = $('.finder .list'), out = $('.finder .answer');
     const pick = (i) => {
       $$('button', list).forEach((b, n) => b.setAttribute('aria-pressed', n === i)); const [, a, b, c, urgent] = data[i]; out.classList.toggle('urgent', !!urgent);
-      out.innerHTML = `<div><h3>What it can mean</h3><p>${a}</p></div><div><h3>What to do now</h3><p>${b}</p></div><div><h3>${urgent ? 'Afterwards' : 'What to send us'}</h3><p>${c}</p></div>${urgent ? '' : '<a class="btn" href="#contact">Report this fault</a>'}`;
+      out.innerHTML = `<div><h3>What it can mean</h3><p>${a}</p></div><div><h3>What to do now</h3><p>${b}</p></div><div><h3>${urgent ? 'Afterwards' : 'What to send us'}</h3><p>${c}</p></div>${urgent ? '' : '<a class="btn" href="#contact">Contact Us</a>'}`;
       const link = $('a', out); if (link) link.addEventListener('click', (e) => { e.preventDefault(); const f = $('[name=fault]'); if (!f.value || f.dataset.auto === f.value) { f.value = data[i][0] + '. '; f.dataset.auto = f.value; } scrollToTarget('#contact'); });
       if (!still) gsap.from(out.children, { y: 18, opacity: 0, stagger: 0.07, duration: 0.45, ease: 'power2.out', overwrite: true });
     };
