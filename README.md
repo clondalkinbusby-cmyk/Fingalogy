@@ -23,3 +23,7 @@ One codebase builds three websites:
 - This repository is public. Do not add passwords, keys or company documents.
 
 Sky and surface photos in `country/assets/scene` come from Poly Haven (CC0).
+
+## Test version
+
+`npm run build:test`, then `firebase deploy --only hosting --config firebase.test.json --project <project id>`. It publishes to the `testUrl` addresses in `sites.config.js`, which search engines are told not to list.

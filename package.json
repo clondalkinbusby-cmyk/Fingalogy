@@ -10,6 +10,7 @@
     "dev:ie": "vite --mode ie",
     "dev:uk": "vite --mode uk",
     "build": "node scripts/build.js",
+    "build:test": "node scripts/build.js --test",
     "preview": "node scripts/preview.js"
   },
   "devDependencies": {
