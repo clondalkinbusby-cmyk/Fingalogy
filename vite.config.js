@@ -20,7 +20,7 @@ function website(id, local) {
   const values = { id, seo, comUrl: link('com'), ieUrl: link('ie'), ukUrl: link('uk') };
   if (site.company) {
     Object.assign(values, {
-      lang: site.lang, place: site.place, company: site.company, endpoint: esc(site.reportEndpoint ?? ''),
+      lang: site.lang, place: site.place, company: site.company, endpoint: esc(site.reportEndpoint ?? ''), mailbox: esc(site.email ?? ''),
       street: esc(site.street).replaceAll(', ', '<br>'), town: site.town, postcode: site.postcode,
       phone: contact('Phone', site.phone, 'tel'), email: contact('Email', site.email, 'mailto'),
       jsonld: JSON.stringify({
