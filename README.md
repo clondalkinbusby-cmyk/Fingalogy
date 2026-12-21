@@ -31,3 +31,7 @@ Sky and surface photos in `country/assets/scene` come from Poly Haven (CC0).
 ## Test version
 
 `npm run build:test`, then `firebase deploy --only hosting --config firebase.test.json --project <project id>`. It publishes to the `testUrl` addresses in `sites.config.js`, which search engines are told not to list.
+
+## Live version
+
+`npm run build`, then `firebase deploy --only hosting --config firebase.json --project <project id>`. The live and test versions use the same three Firebase sites, so a test deploy replaces the live pages.
